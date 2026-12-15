@@ -72,9 +72,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Карта 301 зі старого OpenCart. Генерується з tools/redirects-draft.csv,
-  // працює лише після перемикання домену — на vercel.app цих адрес ніхто
-  // не питає. 102 інфосторінки поки без призначення: чекають рішення Олега.
+  // Карта 301 зі старого OpenCart (звичайні шляхи). Генерується з
+  // tools/redirects-draft.csv. Адреси /index.php?… веде proxy.ts — без
+  // перенесення старого query. Сторінки без відповідника віддають 404.
   redirects: async () => legacyRedirects,
   // drizzle-kit лишається зовнішнім пакетом: інакше Turbopack намагається
   // трансформувати require('drizzle-kit/api') всередині Payload і збірка падає.

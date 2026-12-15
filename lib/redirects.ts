@@ -1,34 +1,27 @@
 // ⚠️ ЗГЕНЕРОВАНО. Не правити руками — джерело tools/redirects-draft.csv,
 // генератор tools/gen_redirects.py. Правки в CSV → перезапустити скрипт.
 //
-// Карта 301 зі старого OpenCart на новий сайт. Вмикається в момент
-// перемикання домену rodonit.com.ua; до того ці адреси на нашому
-// vercel.app просто ніхто не запитує, шкоди від них немає.
+// Карта 301/308 зі старого OpenCart на новий сайт.
+// legacyRedirects — звичайні шляхи, їх веде next.config (redirects()).
+// legacyQueryRedirects — адреси /index.php?…, їх веде proxy.ts на чисту
+// адресу без старого query.
 //
-// Сторінок старого сайту: 174. Тут: 72.
-// Без адреси призначення (чекають рішення замовника): 102.
+// Сторінок старого сайту: 180. Тут: 86.
+// Без адреси призначення: 94 (сторінки без відповідника — 404).
 
 import type { NextConfig } from 'next';
 
 type Redirect = Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>[number];
 
+export type QueryRedirect = {
+  path: string;
+  query: Record<string, string>;
+  destination: string;
+};
+
 export const legacyRedirects: Redirect[] = [
-  // Міра, РК [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '56' }], destination: '/preparaty/mira-rk', permanent: true },
-  // Гідролип [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '57' }], destination: '/preparaty/hydrolip', permanent: true },
-  // Міра ЛИП [розділ]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '58' }], destination: '/preparaty', permanent: true },
-  // Ризобакт "Гуміфікатор" [розділ]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '61' }], destination: '/preparaty', permanent: true },
-  // Лігногумат [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '63' }], destination: '/preparaty/mira-rk', permanent: true },
-  // Верно FG Cu30 + Zn30 [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '83' }], destination: '/preparaty/verno-fg', permanent: true },
-  // НОРДОКС 75 WG — концентрована мідь, яка працює на захист і результат ( [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '84' }], destination: '/preparaty/nordoks', permanent: true },
-  // Верно СаВ — корекція кальцію й бору, яка реально працює [точний]
-  { source: '/index.php', has: [{ type: 'query', key: 'route', value: 'product/product' }, { type: 'query', key: 'product_id', value: '85' }], destination: '/preparaty/verno-sav', permanent: true },
+  // Пошук товарів (OpenCart) [розділ]
+  { source: '/search', destination: '/preparaty', permanent: true },
   // Про компанію [точний]
   { source: '/uk', destination: '/about', permanent: true },
   // Баштанні культури [точний]
@@ -87,6 +80,8 @@ export const legacyRedirects: Redirect[] = [
   { source: '/uk/podsolnuh', destination: '/kultury/soniashnyk', permanent: true },
   // Стимулятори і регулятори росту рослин [точний]
   { source: '/uk/preparaty', destination: '/preparaty', permanent: true },
+  // Зеребра Агро (шлях через категорію) [точний]
+  { source: '/uk/preparaty/zerebra-agro', destination: '/preparaty/silver-mix', permanent: true },
   // Застосування препаратів на горосі [близький]
   { source: '/uk/primenenie-na-goroxe', destination: '/kultury/horokh', permanent: true },
   // Застосування препаратів на капусті [близький]
@@ -127,6 +122,8 @@ export const legacyRedirects: Redirect[] = [
   { source: '/uk/rastreskivaniya-struchkov', destination: '/rishennia/roztriskuvannia-struchkiv', permanent: true },
   // Результати застосування [точний]
   { source: '/uk/result', destination: '/kultury', permanent: true },
+  // Пошук товарів (OpenCart) [розділ]
+  { source: '/uk/search', destination: '/preparaty', permanent: true },
   // Зерняткові [точний]
   { source: '/uk/seeds', destination: '/kultury/zerniatkovi', permanent: true },
   // Cлабка коренева система [розділ]
@@ -157,4 +154,45 @@ export const legacyRedirects: Redirect[] = [
   { source: '/uk/zerebra-agro', destination: '/preparaty/silver-mix', permanent: true },
   // Зернові культури [точний]
   { source: '/uk/zernovyeja-kultury', destination: '/kultury/zernovi-kultury', permanent: true },
+];
+
+export const legacyQueryRedirects: QueryRedirect[] = [
+  // Цукрова конференція SUGAR WORLD [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '110' }, destination: '/blog/tsukrova-konferentsiia-sugar-world-110' },
+  // Міжнародна конференція «Успішне садівництво і переробка: Кісточкові. З [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '111' }, destination: '/blog/mizhnarodna-konferentsiia-uspishne-sadivnytst-111' },
+  // Агрономічний тренінг [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '112' }, destination: '/blog/ahronomichnyi-treninh-112' },
+  // Мідь у захисті зернових культур: чому Нордокс 75 WG — це ваш найкращий [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '113' }, destination: '/blog/mid-u-zakhysti-zernovykh-kultur-chomu-nordoks-113' },
+  // Мідна броня озимих: Nordox 75 WG як стратегічний щит проти хвороб і ре [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '114' }, destination: '/blog/midna-bronia-ozymykh-nordox-75-wg-iak-strateh-114' },
+  // Мідь у технологіях вирощування цукрових буряків як недооцінений інстру [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '123' }, destination: '/blog/mid-u-tekhnolohiiakh-vyroshchuvannia-tsukrovy-123' },
+  // Cередина травня на зернових: на що дивитися в полі і як вибудувати зах [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '126' }, destination: '/blog/ceredyna-travnia-na-zernovykh-na-shcho-dyvyty-126' },
+  // Про компанію [точний]
+  { path: '/index.php', query: { route: 'information/information', information_id: '4' }, destination: '/about' },
+  // Міра, РК [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '56' }, destination: '/preparaty/mira-rk' },
+  // Гідролип [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '57' }, destination: '/preparaty/hydrolip' },
+  // Міра ЛИП [розділ]
+  { path: '/index.php', query: { route: 'product/product', product_id: '58' }, destination: '/preparaty' },
+  // Ризобакт "Гуміфікатор" [розділ]
+  { path: '/index.php', query: { route: 'product/product', product_id: '61' }, destination: '/preparaty' },
+  // Лігногумат [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '63' }, destination: '/preparaty/mira-rk' },
+  // Верно FG Cu30 + Zn30 [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '83' }, destination: '/preparaty/verno-fg' },
+  // НОРДОКС 75 WG — концентрована мідь, яка працює на захист і результат ( [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '84' }, destination: '/preparaty/nordoks' },
+  // Верно СаВ — корекція кальцію й бору, яка реально працює [точний]
+  { path: '/index.php', query: { route: 'product/product', product_id: '85' }, destination: '/preparaty/verno-sav' },
+  // Головна (OpenCart) [точний]
+  { path: '/index.php', query: { route: 'common/home' }, destination: '/' },
+  // Контакти (OpenCart) [точний]
+  { path: '/index.php', query: { route: 'information/contact' }, destination: '/contacts' },
+  // Пошук товарів (OpenCart) [розділ]
+  { path: '/index.php', query: { route: 'product/search' }, destination: '/preparaty' },
 ];
