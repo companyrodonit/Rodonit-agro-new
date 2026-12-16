@@ -19,7 +19,7 @@
     "@payloadcms/richtext-lexical": "3.95.0",
     "@payloadcms/storage-vercel-blob": "3.95.0",
     "graphql": "^16.14.2",
-    "next": "16.4.6",
+    "next": "16.5.2",
     "nodemailer": "10.4.1",
     "payload": "3.95.0",
     "react": "19.2.9",
